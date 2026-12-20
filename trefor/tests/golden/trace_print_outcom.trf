@@ -1,0 +1,10 @@
+_Offprint
+_Onprint
+_Trace 'WRITE(6,*)'
+PROGRAM TRACE;
+<*Body: traced body *>;
+END;
+%_Body:
+_Outcom
+/* generated output comment */
+X=1;

@@ -1,0 +1,7 @@
+PROGRAM SELECTTEST;
+_Select
+_1 A.GT.0 [ X=1; ]
+_2 A.LT.0 [ X=-1; ]
+_3 A.EQ.0 [ X=0; ]
+_End;
+END;

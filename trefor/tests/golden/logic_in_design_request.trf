@@ -1,0 +1,5 @@
+PROGRAM LOGIC;
+_If [ B=B+1; ] ^A & B ! C _Then
+  X=1;
+_Fi;
+END;

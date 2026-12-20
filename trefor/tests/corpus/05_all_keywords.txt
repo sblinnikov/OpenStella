@@ -1,0 +1,38 @@
+_Fortran
+-- Reserved format names: _Trefor _Fortran _REXX _Pascal _C
+_Define
+@VALUE 1
+;
+_Deflist @A,@B,@C;
+_Label @L1,@L2;
+_Offprint
+_Onprint
+_Trace 'WRITE(6,*)'
+PROGRAM KEYWORDS;
+%_Main:
+_If A .GT. 0 _Then
+  _While I .LT. N _Do
+    _Do 10 J=1,N
+      A=A+@VALUE;
+    _Od;
+  _Od;
+_Else
+  _Repeat
+    I=I+1;
+  _Until I .GE. N;
+_Fi;
+_Case A;
+_Select A;
+_Of 1:
+  A=A+1;
+_Other:
+  A=A-1;
+_Esac;
+_Proc @WORK;
+  _Return;
+_Call @WORK;
+_Leave;
+_Iterate;
+_Include missing;
+_IncludeN missing;
+END

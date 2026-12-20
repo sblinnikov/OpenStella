@@ -1,0 +1,8 @@
+_Fortran
+PROGRAM UNCLOSED;
+_If A .GT. 0 _Then
+  _While I .LT. N _Do
+    X=(A+B;
+/* open comment
+_Define
+@UNFINISHED 'unterminated sequence

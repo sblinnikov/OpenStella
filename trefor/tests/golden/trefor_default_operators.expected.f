@@ -1,0 +1,7 @@
+      PROGRAMOPERATORS
+      IF(A>B)THEN
+      DO09999I=1,N
+      X(I)=X(I)+1
+09999 CONTINUE
+      ENDIF
+      END

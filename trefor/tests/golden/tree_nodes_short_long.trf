@@ -1,0 +1,11 @@
+PROGRAM TREE;
+<*V: variable declaration *>;
+<*Input: input request *>;
+STOP;END;
+%_Input:
+READ(5,*)N;
+<*1: normalize input *>;
+%V:
+INTEGER N;
+%_Input.1:
+N=N+1;
