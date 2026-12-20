@@ -13,7 +13,7 @@
 #define __TUN__
 
 #if !defined(max) && !defined(NOMAX)
-extern max(int,int);
+extern int max(int,int);
 #endif
 
  void Dtcdia(unsigned char *Diagn,int Ntext,int Param,int *Idiag,int *Retcod);
@@ -54,10 +54,10 @@ static int Incl00=0;
 static char FileName[LC],              /* Buffer for filename */
      Fblank[7]={"      "};
 /* --= Make ifdef here !!! */
-static char DefType[10]="inc      ";
-static Integer2 Oldlst[MAXLEVEL],Lsts;  /* statck for print mode */
+/* static char DefType[10]="inc      "; */
+static Integer2 Oldlst[MAXLEVEL+1],Lsts;  /* statck for print mode */
 static char Lstyes='S',Lstno='N';       /* print start , print stop */
-static char List=0,Fort=0,Pascal=0,Oldlis[MAXLEVEL],Lists;
+static char List=0,Fort=0,Pascal=0,Oldlis[MAXLEVEL+1],Lists;
 /* Variables for RDR */
 static int Irdr,Endin=0;
 static unsigned int SR;
@@ -82,7 +82,7 @@ static int Nwords=0,Enter;
 static int Jcase=0;         /* counter for case or select */
 static Integer ltext,Begnam,Num,Lcase[NCASEMAX],Lalias1;
 static Integer2 lslsl,C1,C2,Cc,Cnode,Lnodes;
-static char Slsl[LENMAX];
+static char Slsl[LENMAX+1];
 static Integer2 Ncase[NCASEMAX],NCOMEN=0;
 static Integer2 S,P,Sclass,Sinit;
 static  Integer2 PP[360]={
@@ -250,7 +250,7 @@ static unsigned char Diagn2[35];
 	   Lroot,Pos,Alsrf;
  static Integer4  Ltxdef,Ltextd;   /* Position of Alias definition beginning */
 /* @Character Posald(4); Equivalence (Posald(1),Ltextd); */
-/* static Integer2 Cl3; /*Equivalence (cl3(1),c3); */
+/* static Integer2 Cl3; */ /*Equivalence (cl3(1),c3); */
 static char  Root[LC],Droot[]="Z00000",
             SQuote,SQuote2,OSrdr;   /*  -- " , Old Symbol RDR*/
 static char Defr=0;         /* Deflist root is used ? */
@@ -343,7 +343,7 @@ static void ReadProfileWord(int  *j ) {
   lslsl=0;
   while( (*card!=' ' && *card!='\t' && *card!=0 &&*card!='\n')
     && lslsl< LENMAX ){
-    Slsl[lslsl]=ToUpper(*card);
+    Slsl[lslsl+1]=ToUpper(*card);
     ++lslsl;
     ++card;
   }
@@ -367,9 +367,21 @@ static void ReadProfile(void){
 
             /*3: Select Synonym stripped Word from Card */
             ReadProfileWord(&j);
+	    if(i+1 >= (int)(sizeof(Order)/sizeof(Order[0])) ||
+	       i+2 >= (int)(sizeof(Pslsl)/sizeof(Pslsl[0])) ||
+	       Pslsl[i]<=0 ||
+	       (size_t)(Pslsl[i]-1)>sizeof(Tslsl) ||
+	       (size_t)lslsl>sizeof(Tslsl)-(size_t)(Pslsl[i]-1)) {
+	      fprintf(stderr,"Profile synonym table is full or too long\n");
+	      fprintf(Include[LISTING],
+	          "Profile synonym table is full or too long\n");
+	      Retcod=3;
+	      fclose(profile);
+	      return;
+	    }
 	    ++i; /* Define SYNONYM for LP7-th TREFOR service word */
 	    Pslsl[i+1]=Pslsl[i]+lslsl; Order[i]=Lp7;
-        memcpy(&Tslsl[Pslsl[i]-1],Slsl,lslsl);
+        memcpy(&Tslsl[Pslsl[i]-1],Slsl+1,lslsl);
             fprintf(Include[LISTING],"%s\n",Card);
             continue;
          }
@@ -384,6 +396,7 @@ static void ReadProfile(void){
 }
 
 static int Llind;
+static int LindOverflow,RootOverflow;
 
 static  void Down(void){
  int IPS;
@@ -408,7 +421,12 @@ static  void Down(void){
      /*2: Perform program number P */
   switch( P ) {
         case 1 : Llind=1; Cind[Llind]=Cl2 ; break ;
-        case 2 :Llind=Llind+1; Cind[Llind]=Cl2 ; break;
+        case 2 :
+          if(Llind>=LC-1) {
+            Dtcdia(Diagn,1,Zero,&Idiag,&Retcod);
+            Erhead=1;Llind=0;return;
+          }
+          Llind=Llind+1; Cind[Llind]=Cl2 ; break;
         case 3 :Enhead=Enhead-1;break;
         case 4 :Sinit=2;break;
 	case 5 :Sinit=1;break;
@@ -450,12 +468,13 @@ void pass1(int NewTree,unsigned *cardn);
 
 void pass1(int NewTree,unsigned *cardn){
 /*first passage */
-int lcard;
-int Cardn=0,Ndef,Ips,isamp,Ipk2;
+int lcard = 0;
+int Cardn=0,Ndef=NDEF0,Ips,isamp,Ipk2;
   List=1;Fort=0;Pascal=0; Incl00=0; /* Init */
   Diagn[34]=0;
   NewTree=0; /* Numsw=@Nsw; init in declaration */
   /* read profile */
+  LindOverflow=0;RootOverflow=0;
   ReadProfile();
   Rdr=1;Anls=1;
   goto Lab2000;
@@ -486,12 +505,12 @@ int Cardn=0,Ndef,Ips,isamp,Ipk2;
       Lab1002: Irdr++;  /* Resume ANLS */
      }
      Card[lcard-1]=0;    /*  delete Carriage Return */
-     /* --lcard;            /*  --=2 add in Beta-trefor ??? Why */
+     /* --lcard;  */          /*  --=2 add in Beta-trefor ??? Why */
      /*4: Print Card to Listing */
      switch(Idiag){
       default : if(List && Lst==1)
-       fprintf(Include[LISTING]," %4d%c%s\n",Cardn,Mark,Card);
-       break;
+                    fprintf(Include[LISTING]," %4d%c%s\n",Cardn,Mark,Card);
+                break;
       case 1 :                           /* Information */
     fprintf(Include[LISTING]," %4d%c%s %s\n",Cardn,Mark,Card,Diagn);Idiag=0;break;
       case 2 :                           /* serious error */
@@ -510,7 +529,8 @@ int Cardn=0,Ndef,Ips,isamp,Ipk2;
     Lab1003: ;  /*  Resume ANLS */
     /*1: Print Header of Node from Card, Diagn, Cardn */
       /*1: Fill the line of the Header with Minuses  */
-      memset(Card+lcard,_S_Minus,LC-lcard-1);
+      if(lcard<LC) memset(Card+lcard,_S_Minus,LC-lcard-1);
+      else Dtcdia(Diagn,1,Zero,&Idiag,&Retcod);
       Card[LC-1]=0;
       fprintf(Include[LISTING]," %4d%c%s %-34s\n",Cardn,Mark,Card,Diagn);
       if(Idiag>0) {
@@ -577,6 +597,11 @@ int Cardn=0,Ndef,Ips,isamp,Ipk2;
         while( S ) {
           if( Sals ) {
              if( Alsrf==1 ) {
+                if(Ndef>=NDEFMAX) {
+                  Dtcdia(Diagn,16,Zero,&Idiag,&Retcod);
+                  Alsrf=0; _Symrdr=OSrdr;
+                  Anls=8; goto Lab1000;
+                }
                 Talfin[Ndef]=ltext;Ndef++;
                 Alsrf=0; _Symrdr=OSrdr;
              }
@@ -586,6 +611,14 @@ int Cardn=0,Ndef,Ips,isamp,Ipk2;
                   in Pals - Number of Program */
              Iclass=Aclass[SR]; /* --= Corrected here SR+1 and -1 added */
              Ips=(Sals-1)*8+Iclass-1; Pals=PPals[Ips]; Sals=SSals[Ips];
+             if((Ndef>=NDEFMAX &&
+                 (Pals==2 || Pals==3 || Pals==4 || Pals==5 ||
+                  Pals==6 || Pals==10 || Pals==11 || Pals==13)) ||
+                (Lproc && Ndef>=NDEFMAX-1 &&
+                 (Pals==3 || Pals==4 || Pals==10 || Pals==13))) {
+               Dtcdia(Diagn,16,Zero,&Idiag,&Retcod);
+               Alsrf=0; Anls=8; goto Lab1000;
+             }
              /*2: Perform program number Pals */
              switch(Pals){
               case 1 : Anls=8; goto Lab1000;  /*  Resume RDR, Return to 2008 */
@@ -600,7 +633,7 @@ int Cardn=0,Ndef,Ips,isamp,Ipk2;
                 case 6 : OSrdr=_Symrdr;_Symrdr=_S_Blank; Alsrf=1;break;
                 case 7 : SQuote=_Symrdr;
                    Anls=8; goto Lab1000;  /*  Resume RDR, Return to 2008 */
-                case 8 : if( SQuote==_Symrdr ){
+                case 8 : if( (unsigned char)SQuote==_Symrdr ){
                           OSrdr=_S_Blank;
                           _Symrdr=_S_Blank; Sals=1; Alsrf=1;
 			 } break ;
@@ -646,7 +679,7 @@ int Cardn=0,Ndef,Ips,isamp,Ipk2;
                       if( Ipw>3 )   /* --= IPW isprawit'  na -1 */
 			 for( i=3;i<Ipw;++i) Retrt[i]='0' ;
 
-		      for(i=0;i<6;++i) text[ltext+i]=Retrt[i]; ltext+=6;
+		      for(i=0;i<6;++i){ text[ltext+i]=Retrt[i];} ltext+=6;
                       CHK(ltext);
                       Alsprc=Ndef; Talfin[Ndef]=ltext;
                       ++Ndef;
@@ -661,7 +694,14 @@ int Cardn=0,Ndef,Ips,isamp,Ipk2;
                     Lroot=5;/* --= or 6 ? */
                     Alpred[Ndef]=Alsprc; Alsprc=Ndef; Defr=1;
                     Anls=8; goto Lab1000;
-                case 12 : ++Lroot; Root[Lroot]=_Symrdr;break;
+                case 12 :
+                  if(Lroot>=LC-1) {
+                    if(!RootOverflow)
+                      Dtcdia(Diagn,1,Zero,&Idiag,&Retcod);
+                    RootOverflow=1;
+                    break;
+                  }
+                  ++Lroot; Root[Lroot]=_Symrdr;break;
                 case 13 : Palias[Ndef+1]=Calias; Talbeg[Ndef]=ltext;
                       /*Defl: Generate next IDENTIFIER from _Deflist, Define
                               TALFIN(ndef) */
@@ -741,7 +781,10 @@ int Cardn=0,Ndef,Ips,isamp,Ipk2;
 	   C2=Slcode[Lp7];   /* Code of service word */
 	    switch(Ip7){
 		   case 1 :  _TextCC;break;
-		   case 2 :  _TextCC;
+		   case 2 :  if(Jcase>=NCASEMAX-1) {
+		              Dtcdia(Diagn,1,Zero,&Idiag,&Retcod); break;
+		            }
+		            _TextCC;
 		    Jcase=Jcase+1;Ncase[Jcase]=0;     /*  Case,Select */
 		    Lcase[Jcase]=ltext;++ltext; /*  Reserve Byte */
 		    break;
@@ -762,7 +805,11 @@ int Cardn=0,Ndef,Ips,isamp,Ipk2;
                           ltext=ltext+4;break;
 	/* deflist */case 3: _TextCC; Sals=8; Ltxdef=ltext;
                           ltext=ltext+4; Lroot=0;break;
-        /* trace */  case 4: _TextCC; Sals=3;  Ltxdef=ltext; ltext=ltext+4;
+        /* trace */  case 4:
+                 if(Ndef>=NDEFMAX || (Lproc && Ndef>=NDEFMAX-1)) {
+                   Dtcdia(Diagn,16,Zero,&Idiag,&Retcod); break;
+                 }
+                 _TextCC; Sals=3;  Ltxdef=ltext; ltext=ltext+4;
                  Dtcdia(Diagn,13,Zero,&Idiag,&Retcod);
                              Trace=_S_Plus; Alpred[Ndef]=Alsprc; Alsprc=Ndef;
 			     {int i;
@@ -772,7 +819,11 @@ int Cardn=0,Ndef,Ips,isamp,Ipk2;
 			    Palias[Ndef+1]=Calias; Talbeg[Ndef]=ltext;break;
 	    /* outcom */ case 5: Outcom=1;
 	      Dtcdia(Diagn,14,Zero,&Idiag,&Retcod); break;
-	    /* proc   */ case 6: _TextCC; ++Nproc;
+	    /* proc   */ case 6:
+			       if(Nproc>=PROCMAX-1) {
+				 Dtcdia(Diagn,1,Zero,&Idiag,&Retcod); break;
+			       }
+			       _TextCC; ++Nproc;
 			       C2=Nproc; /*  TWO BYTES after @PROC = Nproc */
 			       #ifndef ALLIGN
                     *(Integer2*)&text[ltext]=C2;
@@ -799,6 +850,7 @@ int Cardn=0,Ndef,Ips,isamp,Ipk2;
                       }
                    } else {
              Dtcdia(Diagn,18,Zero,&Idiag,&Retcod);
+             S=1;
                     } break;
 		   case 9 : _TextCC;
                    Fort=1;Pascal=0;   /*  _Fortran */
@@ -993,6 +1045,11 @@ int Cardn=0,Ndef,Ips,isamp,Ipk2;
             _TextCCp(_Ko);
             Lproc=0;
 	   } else if( Lcall){
+            if(Ncall>=CALLMAX-1) {
+              Dtcdia(Diagn,1,Zero,&Idiag,&Retcod);
+              Lcall=0;
+              break;
+            }
             text[ltext]=_S_Blank;++ltext;
             CHK(ltext);
             /*retc: complete call and return after call */
@@ -1006,7 +1063,7 @@ int Cardn=0,Ndef,Ips,isamp,Ipk2;
 		    Jp7=0; Found7=1; KP7=Palias[i];
 		    while( (Jp7<Lalias) && Found7 ) {
 		      Jp7=Jp7+1;
-		      Found7=ToUpper(text[Begnam+Jp7-1])==Nalias[KP7]; /* ? */
+		      Found7=ToUpper(text[Begnam+Jp7-1])==(unsigned char)Nalias[KP7]; /* ? */
                       ++KP7;
                     }
                }
@@ -1059,7 +1116,7 @@ int Cardn=0,Ndef,Ips,isamp,Ipk2;
 
 
            } else {
-          /*UPalias: go backward and capitalize alias name *>; /* --? */
+          /*UPalias: go backward and capitalize alias name *>; */ /* --? */
             { Integer i;
                  for(i=Lalias1;i<ltext;++i) text[i]=ToUpper(text[i]);
             }
@@ -1132,6 +1189,9 @@ int Cardn=0,Ndef,Ips,isamp,Ipk2;
    Dtcdia(Diagn,2,Zero,&Idiag,&Retcod);
    Clind=Clind-Llind;
 
+ } else if(Lnodes>=NODEMAX) {
+   Dtcdia(Diagn,1,Zero,&Idiag,&Retcod);
+   Clind=Clind-Llind;
  } else {
    /*3: Add to NODES New String, Increase Cnode.Nofson .
  Put code @Tr (request) to Text */
@@ -1200,21 +1260,27 @@ int Cardn=0,Ndef,Ips,isamp,Ipk2;
          if(_Symrdr==_S_Semicol) { S=1; goto _P33 ; } else
          if( Lastch==_S_Blank && _Symrdr!=_S_Blank )
            {Nwords=Nwords+1;Lastch=_Symrdr;
-            ifn=ifn+1;
+            if(ifn<LC-2) ifn=ifn+1; else ifn=LC;
+            if(ifn<LC)
+            {
             #ifdef unix
              FileName[ifn]=SR;
             #else
              FileName[ifn]=ToUpper(SR);
             #endif
+            }
             } else
          if( Lastch==_S_Blank && _Symrdr==_S_Blank) { Lastch=_Symrdr ;}
-         else {Lastch=_Symrdr; ifn=ifn+1;
+         else {Lastch=_Symrdr;
+            if(ifn<LC-2) ifn=ifn+1; else ifn=LC;
+            if(ifn<LC)
+            {
             #ifdef unix
              FileName[ifn]=SR;
             #else
              FileName[ifn]=ToUpper(SR);
             #endif
-                  
+            }
          }
 
           break;
@@ -1222,9 +1288,20 @@ int Cardn=0,Ndef,Ips,isamp,Ipk2;
           /*R: Open new include Level, Check Fileid *>*/
           /*extension: Does FileName complete ?  DOS */
     { int L;
+    if(ifn>=LC) {
+     memset(FileName,_S_Blank,LC);
+     Dtcdia(Diagn,12,Zero,&Idiag,&Retcod);
+     break;
+    }
     L=ifn;
     FileName[L+1]=0;
     while( L>1 && FileName[L] != _Point && FileName[L] != DIR_DELIMITER ) --L;
+    if((FileName[L]==_Point && L==ifn && ifn>LC-5) ||
+       ((FileName[L]==DIR_DELIMITER || L==1) && ifn>LC-6)) {
+     memset(FileName,_S_Blank,ifn);
+     Dtcdia(Diagn,12,Zero,&Idiag,&Retcod);
+     break;
+    }
     if( FileName[L]==_Point && L == ifn) {
         strcpy(FileName+1+ifn,"inc");
         #ifdef _DEBUG_TRF_
@@ -1254,10 +1331,17 @@ int Cardn=0,Ndef,Ips,isamp,Ipk2;
     }
           break;
          case 34:
-         Lind[Clind]=ToUpper(SR); Clind=Clind+1; Llind=Llind+1;
+         if(!LindOverflow) {
+           if(Clind>=LINDMAX || Llind>=LC-1) {
+             Dtcdia(Diagn,1,Zero,&Idiag,&Retcod);
+             LindOverflow=1;
+           } else {
+             Lind[Clind]=ToUpper(SR); Clind=Clind+1; Llind=Llind+1;
+           }
+         }
           break;
          case 35: 
-          if (SQuote2== _Symrdr /* --=22 ? */ ) S=1 ;
+          if ((unsigned char)SQuote2== _Symrdr /* --=22 ? */ ) S=1 ;
            text[ltext]= _Symrdr ; ++ltext; CHK(ltext); break;
          case 36:
           SQuote2=_Symrdr; text[ltext]= _Symrdr ; ++ltext; CHK(ltext); break;
@@ -1319,7 +1403,7 @@ int Cardn=0,Ndef,Ips,isamp,Ipk2;
 
   ){
    /*4: Add to Glind next symbol of Header for Q2331 invariant */
- Down(); Lab2331:;
+ Down(); /* Lab2331:; */
  }
      if( !Erhead ) {
     /*5: Obtain in Areq number of Line with Request  */
@@ -1381,7 +1465,7 @@ int Cardn=0,Ndef,Ips,isamp,Ipk2;
 
  while ( !Erhead && Card[Enhead+1]!=_Colon /*3: Glind is not completed */ ) {
    /*4: RAS6IRIT@ Glind PRI INVARIANTNOM Q2336 */
- Down(); Lab2336:;
+ Down(); /* Lab2336:; */
  }
  if( !Erhead ) {
    /*5: ESLI OPREDELJWQIY GLOB.INDEKS UKA3YVAET HA RA3RABOTANNYY U3EL ,
