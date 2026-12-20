@@ -1,0 +1,7 @@
+PROGRAM CASETEST;
+_Case K _Of
+_1 X=1;
+_2 X=2;
+_3 X=3;
+_Esac;
+END;

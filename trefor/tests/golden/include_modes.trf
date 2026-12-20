@@ -1,0 +1,4 @@
+PROGRAM INCLUDETEST;
+_Include include_a;
+_IncludeN include_b;
+END;

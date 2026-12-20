@@ -1,0 +1,7 @@
+PROGRAM OPERATORS;
+IF(A>B)THEN;
+  _Do I=1,N;
+    X(I)=X(I)+1;
+  _Od;
+ENDIF;
+END;

@@ -1,0 +1,12 @@
+_REXX
+SAY 'hello'
+_Pascal
+BEGIN
+END
+_C
+int main(void) { int i=1; i--; return i; }
+_Trefor
+PROGRAM AFTERC;
+END;
+_Fortran
+      END

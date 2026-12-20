@@ -1,0 +1,799 @@
+PROGRAM CASEDEPTH;
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+_Case K _Of
+_1
+X=1;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+_2 X=2;
+_Esac;
+END;

@@ -1,0 +1,8 @@
+_Define
+@ONE 1
+@TWO "2"
+@SUM @ONE+@TWO
+;
+PROGRAM ALIASES;
+X=@SUM;
+END;
