@@ -11,6 +11,7 @@
 
 #define   _Wcard       if(fprintf(Include[OUTPUT],"%s\n",Outcard)==EOF){ fprintf(stderr,"Writing error (disk full\?)\n");Retcod=3;exit(28);}
 #define   _Werror      fprintf(Include[OUTPUT],"CERROR(%4d) Syntactical or Alias error\n", Chln );Retcod=3;
+#define   STATESTACKMAX (NSTATEMAX+NCASEMAX)
 
 #include "chargen.h"
 #include "trfgen95.h"
@@ -20,14 +21,15 @@
 #define __TUN__
 
 #if !defined(max) && !defined(NOMAX)
-extern max(int,int);
+extern int max(int,int);
 #endif
 
 
  /*  Variables for Tree of program */
  /*C: variables for WTR */
- static char  Savcar[15]={"               "}, Symcon={_S_CONTINUATION};
-static Integer2 /*I34,/* Lnold,--=C */ Wcl,Icont=1;
+ /* Savcar[16] 16 bytes include trailing \0 char */
+ static char  Savcar[16]={"               "}, Symcon={_S_CONTINUATION};
+static Integer2 /*I34, */ /* Lnold,--=C */ Wcl,Icont=1;
 /*static Integer4 Wln; --=C */
 static Integer2 WP,Plst[66]={0,
            1,  0, 0,  3, 3,  2, 2, 10, 11, 12, 17, 13, 0,
@@ -101,36 +103,36 @@ static Integer2  CLASS[256]={
    1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,
    1,   1,   1,   1};
 #endif
-static char /*WDIA[]={"C  TRF000  Syntactical or Alias error  "},  /*  %344324 */
+static char /*WDIA[]={"C  TRF000  Syntactical or Alias error  "}, */  /*  %344324 */
     Fortio[]={"C-->Fortran section begins....         "},  /*  %3443A */
-    Trefio[]={"C-->Trefor  section begins....         "},  /*  %3443A */
-    Pascio[]={"(*  Pascal  section begins....       *)"}; /*  %3443A */
+    Trefio[]={"C-->Trefor  section begins....         "};  /*  %3443A */
+   /* Pascio[]={"(*  Pascal  section begins....       *)"};*/ /*  %3443A */
  /*B: variable for SYNT */
 /*   NIZE SIMVOLOM ; OBO3NA4EN SPECKOD @KO (KONEC OPERATORA): */
  Integer2 Ioutlt,Jprog,Out[23][6]={  /*  TXTS */
-  16, 1, 0, 0, 0, 0,                /*   1:  IF(.NOT.( */
-  16,-1,15, 0, 0, 0,                /*   2:  DO */
-   2,-1, 0, 0, 0, 0,                /*  3:  .GT. */
-  14,-1, 0, 0, 0, 0,  /*  14a        -- 4:  .LT. */
-  16,-3,17, 0, 0, 0,  /*  10a,18a    -- 5:  .GE. */
-  12,-1,16, 0, 0, 0,                /*  6:  .LE. */
-  16,-1, 0, 0, 0, 0,  /*   8a        -- 7:  .NE. */
-  17,-2,17, 0, 0, 0,                /*  8:  .EQ. */
-  14,-2,16,-1,17, 0,                /*  9:  .AND. */
-  14,-1,16,-2,17, 0,  /*  10         -- 10:  .OR. */
-  18,-1, 0, 0, 0, 0,                /*  11:  .NOT. */
-  19, 0, 0, 0, 0, 0,  /*  13a        -- 12:  ))GOTO */
-  -1,20, 0, 0, 0, 0,                /*  13:  :CONTINUE */
-  16,-1,17, 0, 0, 0,                /*  14:  ;GOTO */
-  16, 0, 0, 0, 0, 0,  /*  15         -- 15:  :IF(.NOT.( */
-  12,-2,16, 0, 0, 0,                /*  16:  ; */
-  -1,17, 0, 0, 0, 0,                /*  17:  :CONTINUE; */
-  14,-1,16, 0, 0, 0,                /*  18:  GOTO */
-  16,-2,17, 0, 0, 0,                /*  19:  GOTO( */
-  12,-1,16,-2,17, 0,  /*  20         -- 20:  , */
-  16,-3,13, 0, 0, 0,                /*  21:  ), */
-  12,-1, 0, 0, 0, 0,                /*  22:  : */
-   0, 0, 0, 0, 0, 0};               /*  23    THIS LINE CANNOT BE USED */
+  {16, 1, 0, 0, 0, 0},                /*   1:  IF(.NOT.( */
+  {16,-1,15, 0, 0, 0},                /*   2:  DO */
+  { 2,-1, 0, 0, 0, 0},                /*  3:  .GT. */
+  {14,-1, 0, 0, 0, 0},  /*  14a        -- 4:  .LT. */
+  {16,-3,17, 0, 0, 0},  /*  10a,18a    -- 5:  .GE. */
+  {12,-1,16, 0, 0, 0},                /*  6:  .LE. */
+  {16,-1, 0, 0, 0, 0},  /*   8a        -- 7:  .NE. */
+  {17,-2,17, 0, 0, 0},                /*  8:  .EQ. */
+  {14,-2,16,-1,17, 0},                /*  9:  .AND. */
+  {14,-1,16,-2,17, 0},  /*  10         -- 10:  .OR. */
+  {18,-1, 0, 0, 0, 0},                /*  11:  .NOT. */
+  {19, 0, 0, 0, 0, 0},  /*  13a        -- 12:  ))GOTO */
+  {-1,20, 0, 0, 0, 0},                /*  13:  :CONTINUE */
+  {16,-1,17, 0, 0, 0},                /*  14:  ;GOTO */
+  {16, 0, 0, 0, 0, 0},  /*  15         -- 15:  :IF(.NOT.( */
+  {12,-2,16, 0, 0, 0},                /*  16:  ; */
+  {-1,17, 0, 0, 0, 0},                /*  17:  :CONTINUE; */
+  {14,-1,16, 0, 0, 0},                /*  18:  GOTO */
+  {16,-2,17, 0, 0, 0},                /*  19:  GOTO( */
+  {12,-1,16,-2,17, 0},  /*  20         -- 20:  , */
+  {16,-3,13, 0, 0, 0},                /*  21:  ), */
+  {12,-1, 0, 0, 0, 0},                /*  22:  : */
+  { 0, 0, 0, 0, 0, 0}};               /*  23    THIS LINE CANNOT BE USED */
 /*static Integer2 Crko; --=C */
 /*static char lcrko[2];
  Equivalence (Crko,Lcrko);*/
@@ -248,13 +250,14 @@ static char TXTS[61]={':','I','F','(','.','N','O','T','.','(',
 static Integer2 Blab,Numtxt=0;
 static Integer2 ITXT,CTXT;        /*   %33142 */
  static char Foundo;
- static ALL[3]={'A','L','L'},VARLV[LC];              /*   %3344B */
-static Integer2 LoopSt[NDOMAX],Leave[NDOMAX],Pvardo[NDOMAX],
-	   Iter[NDOMAX],State[NSTATEMAX],Labs[NSTATEMAX],
+ static int ALL[3]={'A','L','L'},VARLV[LC];              /*   %3344B */
+static Integer2 LoopSt[NDOMAX],Leave[NDOMAX],Pvardo[NDOMAX+1],
+	   Iter[NDOMAX],State[STATESTACKMAX],Labs[STATESTACKMAX],
 	   Ssptr,Sloop,Cvardo;
  static Integer2 Stproc[PROCMAX],Cproc,i2,i3;
  static char VARDO[NDOMAX];
  static Integer2 Ido=0;
+ static Integer2 Ifdepth=0;
  static Integer2 Lcurdo=0;
  /*1: Common variables for coroutines COMPS,SYNT,WTR */
 
@@ -295,10 +298,10 @@ static Integer2 LoopSt[NDOMAX],Leave[NDOMAX],Pvardo[NDOMAX],
 
 #define CallOutLT(lab) OutLTret=lab; goto OutLT ; LabOutLT##lab: ;
 #define Case(lab)      case lab : goto LabOutLT##lab ;
-static OutLTret;
+static int OutLTret;
 
 /*	Clear remnant & output CARD */
-void static Putcard(void){
+static void Putcard(void){
   if( Posold>=Wpos )
     memset(Outcard+Wpos,' ',Posold-Wpos+1);
   Posold=Wpos-1;
@@ -353,7 +356,8 @@ void pass2_95(){
  Cnsymb=0; Cason=2; Chln=0; Psptr=0;
  Csymb=text[0];/* ML.BAYT Csymb */
  while( /*3: PUT@ HE UKA3YVAET HA @Ky KORNEVOGO U3LA*/
-   Psptr!=0 || Csymb!=_Attention || text[Cnsymb+1]!=_Ky
+   Cnsymb+1<Nbyte &&
+   (Psptr!=0 || Csymb!=_Attention || text[Cnsymb+1]!=_Ky)
  ) {
    /*4: UMEN@6IT@ POLOVINU DEREVA SPRAVA OT PUT@ PRI INV Q32 */
  if( Csymb==_Attention)  {
@@ -375,10 +379,16 @@ void pass2_95(){
    /*1: VYDAT@ DIAGNOSTIKU, ISPOL@3UJ(LIND I Headln)(Cason) */
  /*  INT Ilind,Reqln; LOG Slind(@EqByte):=:Ilind.  CM %3A */
  Reqln=Headln[Cason]; Nlind=Plind[Cason]; Nind=0;
- while( Nlind+Nind<Plind[Cason+1] && Nind<LC ) {
+ while( Nlind+Nind<Plind[Cason+1] && Nind<LC-1 ) {
     Ilind=Lind[Nlind+Nind];
     Nind=Nind+1;
     Lindt[Nind]=Ilind;
+ }
+ if(Nlind+Nind<Plind[Cason+1]) {
+    fprintf(stderr," Local index exceeds maximum length %d\n",LC-1);
+    fprintf(Include[LISTING],
+        " Local index exceeds maximum length %d\n",LC-1);
+    Retcod=3;
  }
  fprintf(stderr," No design for the NODE requested in"
     " line:%4d Node number:%3d  with local index: ",Reqln,Cason);
@@ -437,10 +447,11 @@ void pass2_95(){
    Cnsymb+=2;
   Lalias=0;
   Cnsymb=Cnsymb+1; Csymb=text[Cnsymb];
-  while( Csymb!=_S_Blank && Lalias < LC ){
+  while( Csymb!=_S_Blank && Lalias < LC-1 ){
     Lalias=Lalias+1; Alias[Lalias]=Csymb;
     Cnsymb=Cnsymb+1; Csymb=text[Cnsymb];
   }
+  if(Csymb!=_S_Blank) goto LabPerror;
 
   /*2: Scan TABALS upward using ALPRED and find Cdef of ALIAS in
        TABALS, then Founda=1 else Founda=0 */
@@ -487,10 +498,11 @@ void pass2_95(){
   /*1: Accumulate alias name ALIAS() */
   Lalias=0;
   Pathal++; Csymb=text[Pathal];
-  while( Csymb!=_S_Blank && Lalias < LC ){
+  while( Csymb!=_S_Blank && Lalias < LC-1 ){
     Lalias=Lalias+1; Alias[Lalias]=Csymb;
     Pathal=Pathal+1; Csymb=text[Pathal];
   }
+  if(Csymb!=_S_Blank) goto LabPerror;
   /*2: Scan TABALS upward using ALPRED and find Cdef of ALIAS in
        TABALS, then Founda=1 else Founda=0 */
  Csdef=Alsprc; Founda=0;
@@ -511,6 +523,7 @@ void pass2_95(){
   if( Founda )  {
     /*3: put Pathal and Cndef into stack, Cndef:=Cdef,
   Pathal:= zeroth symbol of alias number Cdef */
+  if(Stals>=STALS-1) goto LabStackError;
   Stals=Stals+1;
   Stpal[Stals]=Pathal;
   Stdefa[Stals]=Cndef;
@@ -590,8 +603,8 @@ Lab2003:; Pathal=Pathal+1;
 
      } else {
         /*lab: output Labs(Ssptr)+Numtxt+1 */
-       int Ilab;
-       Ilab=0; Remlab=Labs[Ssptr]+Numtxt+1;
+       int Ilab=0;
+       Remlab=Labs[Ssptr]+Numtxt+1;
        while( Ilab < 5 ){
          Ilab=Ilab+1;Sw=Remlab/10000;
          Remlab=(Remlab%10000)*10;Sw=Sw+'0';
@@ -624,6 +637,7 @@ Lab2003:; Pathal=Pathal+1;
  /*  PEREMENNYE DLJ ABTOMATA: Sclass,Spred,Cstack,Sprog.  CM.%3B */
  /*2: USTANOVIT@ NA4AL@NOE SOSTOJNIE CTEKA I DR.PEREMENNYH */
        Ssptr=1; State[1]=1; /*  State: INITIAL */
+       Ifdepth=0;
        Cvardo=1;
        Pvardo[1]=1;
        Ido=0;
@@ -639,16 +653,21 @@ Lab2003:; Pathal=Pathal+1;
       Isprog=(Sclass-1)*15+State[Ssptr]-1;
       Sprog=Sprg[Isprog];Cstack=Cstk[Isprog];Spred=Sprd[Isprog];
  /*3: VYPOLNIT@ PODPROG.,COOTB.Spred, ISPOL@3UJ Cstack */
+      if(Sprog==1 && Ifdepth>=NSTATEMAX-1) goto LabStackError;
       switch( Spred ){
         case 1 : /*1: PORODIT@ 3 METKI, 3ANESTI IH I Cstack HA VER6INU CTEKA */
+            if(Ssptr>=STATESTACKMAX-1) goto LabStackError;
             Ssptr=Ssptr+1; State[Ssptr]=Cstack;
             Labs[Ssptr]=Llab; Llab=Llab-3; break;
         case 2 : State[Ssptr]=Cstack;  /*  3AMENA STEKOVOGO SOSTOJNIJ */ break;
-        case 3 : Ssptr=Ssptr+1; State[Ssptr]=Cstack; break ;
+        case 3 : if(Ssptr>=STATESTACKMAX-1) goto LabStackError;
+            Ssptr=Ssptr+1; State[Ssptr]=Cstack; break ;
       }
+      if(Sprog==1) ++Ifdepth;
  /*4: VYPOLNIT@ CEMAHT. PODPROG. Sprog */
  switch( Sprog ) {
      default:
+     LabStackError: _Werror; return;
      LabPerror:;/*0:output B WTR SPECKOD @Er, Spec=2 */
         Sw=_Er;Numerr=Numerr+1;Synt=5;Spec=2; goto LabWriter;
        case 1 : /*1: output ";IF(.NOT.(", wait L_Bracket  */
@@ -656,14 +675,17 @@ Lab2003:; Pathal=Pathal+1;
 	 break;
 	   case 2 : /*2: process WHILE: loop stack,
 			output ";LAB1:IF(.NOT.(", wait L_Bracket  */
+			if(Ido>=NDOMAX-1) goto LabStackError;
 			Ido=Ido+1; LoopSt[Ido]=Ssptr; Leave[Ido]=0; Iter[Ido]=0;
 			Pvardo[Ido+1]=Cvardo;
 	    Jprog=1; CallOutLT(2); Waitbr=1; if(Fort) Plst[33]=20; break;
 	   case 3 : /*3: process DO: output"DO LAB1", prepare Pvardo(),Vardo() */
+			if(Ido>=NDOMAX-1) goto LabStackError;
 			Ido=Ido+1; LoopSt[Ido]=Ssptr; Leave[Ido]=0; Iter[Ido]=0;
 	    Jprog=2; CallOutLT(3);
 	    Cnsymb=Cnsymb+1; Sw=text[Cnsymb];
 	    while( isalnum(Sw) ) /* Digit or Letter */ {
+	       if(Cvardo>=NDOMAX) goto LabPerror;
 	       VARDO[Cvardo]=ToUpper(Sw); /* --=2 Add ToUpper */
 	       Cvardo=Cvardo+1;
 	       Synt=8; goto LabWriter;
@@ -758,6 +780,7 @@ Lab2003:; Pathal=Pathal+1;
 	       Iter[Nloop]=Nloop;  /*  Stack for _Iterate */
 	       if(State[Sloop]==2) Blab=0;  /*  Exception done for DO LOOP */
 	     }
+			 if(Ssptr>=STATESTACKMAX-1) goto LabStackError;
 	     Ssptr++; Labs[Ssptr]=Labs[Sloop]-Blab;
 			 CallOutLT(11);
 	     Ssptr--; break;
@@ -765,9 +788,12 @@ Lab2003:; Pathal=Pathal+1;
 			 Blab=2;	/*	Set Flag for LAB3 */
 			 goto Lab5051;	  /*  Entry to Find Nloop to be Iterated */
 	   case 13:
+	     if((Sclass==4 || Sclass==5) && Ifdepth>0) --Ifdepth;
+	     if(Ssptr<=0) goto LabStackError;
 	     Jprog=13; CallOutLT(12); Ssptr=Ssptr-1; break;
 	   case 14: /*D: P14: INICIALI3ACIJ CASE */
 	     Cnsymb=Cnsymb+1; Csymb=text[Cnsymb];Nc=Csymb;/*  NCASE */
+	     if(Ssptr+2*Nc+1>=STATESTACKMAX) goto LabStackError;
 	     Jprog=11; CallOutLT(13);
              CurLab=Llab;Icase=0;
              Llab=Llab-Nc;
@@ -794,6 +820,7 @@ Lab2003:; Pathal=Pathal+1;
              Nproc=Stproc[Cproc]; Cproc=Cproc-1;
              Ncall=Nc1st[Nproc];
              Jprog=11; CallOutLT(38);
+             if(Ssptr>=STATESTACKMAX-1) goto LabStackError;
              Ssptr++;
 	     Jprog=12;
              while( Ncall!=0 ) {
@@ -825,7 +852,7 @@ Lab2003:; Pathal=Pathal+1;
 			 Ssptr=Ssptr-1; break;
 	   case 17: /*F: P17: output ;(TEXT[16]) */
             Jprog=14; CallOutLT(19);
-            if(Fort) Numtxt=16;break;/*here 16 is a dummy to clear Outcard(1:6)*/
+            if(Fort){ Numtxt=16;} break;/*here 16 is a dummy to clear Outcard(1:6)*/
 	   case 18: /*18: output [12],LAB2,[16] */
             Jprog=15; CallOutLT(20); Waitbr=0;if(Fort) Plst[33]=9; break;
 	   case 19: /*K: P19: output LAB1,[17] */
@@ -857,6 +884,7 @@ Lab2003:; Pathal=Pathal+1;
             Jprog=0; CallOutLT(27);break;
 	   case 24: /*24: INICIALI3ACIJ SELECT */
             Cnsymb=Cnsymb+1; Csymb=text[Cnsymb];Nsel=Csymb;/*  Nsel */
+            if(Ssptr+3*Nsel>=STATESTACKMAX) goto LabStackError;
             LabSel=Llab-Nsel; CurLab=LabSel; /*  Bottom of Select-Stack */
             Labs[Ssptr]=CurLab;State[Ssptr]=Cstack;
             { int ISEL ;
@@ -909,6 +937,7 @@ Lab2003:; Pathal=Pathal+1;
                Posold=max(Posold,14); Wpos=14; /*  for WTR */
                Jprog=14; CallOutLT(35);
                if(Fort) Numtxt=16; /*  here 16 is a dummy to clear Outcard(1:6) */
+               if(Ssptr>=STATESTACKMAX-1) goto LabStackError;
                State[Ssptr]=6;  /*  change WD back into WH */
                Ssptr=Ssptr+1; State[Ssptr]=15; /*  After [ */
 			} else {
@@ -923,6 +952,7 @@ Lab2003:; Pathal=Pathal+1;
                Posold=max(Posold,14);                  /* --= ??? 15 or 14 */
                Wpos=6; Wstate=1;/*  for WTR */
                if(Cstack==4) State[Ssptr]=3;  /*  change TH back into IF */
+               if(Ssptr>=STATESTACKMAX-1) goto LabStackError;
                Ssptr=Ssptr+1; State[Ssptr]=15; /*  After [ */
 			} else {
                Jprog=5; CallOutLT(37);

@@ -5,7 +5,7 @@
 /*#include "trfgen.h"*/
 
 #if !defined(max) && !defined(NOMAX)
-extern max(int,int);
+extern int max(int,int);
 #endif
 
 

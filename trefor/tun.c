@@ -88,15 +88,43 @@ int  Refsw[NSW]={
 	'q','Q','r','R','s','S','t','T',
 	'u','U','v','V','w','W','x','X',
 	'y','Y','z','Z'};
-  char Digits[10]={'1','2','3','4','5','6','7','8','9','0'};
+  unsigned char Digits[10]={'1','2','3','4','5','6','7','8','9','0'};
   int Cpoint, Point;
   char Array1[40];
   static char Array2[40];
-  main(){
+  #if defined(__GNUC__) || defined(__clang__)
+  __attribute__((noinline))
+  #endif
+  static void TestAlignment(void *address,int typenum){
+    switch(typenum){
+     case 1: *(int*)address=1; break;
+     case 2: *(unsigned*)address=1; break;
+     case 3: *(long*)address=1; break;
+     case 4: *(unsigned long*)address=1; break;
+     case 5: *(short*)address=1; break;
+     case 6: *(unsigned short*)address=1; break;
+    }
+  }
+
+  int main(){
   FILE *pass1,*pass2,*chargen;
-	int i;
+	size_t i,total_length,word_length;
     int typenum1,typenum2,typenum3;
     char Array3[40];
+	if(NSW>SWMAX){
+	 fprintf(stderr,"Number of service words exceeds SWMAX\n");
+	 return 1;
+	}
+	total_length=0;
+	for(i=0;i<NSW;++i){
+	 word_length=strlen(Sword[i]);
+	 if(word_length>LENMAX ||
+	    total_length>SWMAX*LENMAX-word_length){
+	  fprintf(stderr,"Service word table exceeds configured bounds\n");
+	  return 1;
+	 }
+	 total_length+=word_length;
+	}
     pass1=fopen("pass1dep.h","w");
     pass2=fopen("pass2dep.h","w");
     chargen=fopen("chargen.h","w");
@@ -273,7 +301,7 @@ for(i=0;i<SWMAX;++i)
   ((i!=SWMAX-1)?",":"};"),((i+1)%15?"":"\n"));
 fprintf(pass1,"static Integer2 Order[%d]={\n",SWMAX);
 for(i=0;i<SWMAX;++i)
- fprintf(pass1,"%3d%s%s",(i<NSW)?i+1:NSW,
+ fprintf(pass1,"%3d%s%s",(i<NSW)?(int)(i+1):NSW,
   ((i!=SWMAX-1)?",":"};"),((i+1)%15?"":"\n"));
 
 	/*write: Pslsl(), Tslsl() */
@@ -307,7 +335,7 @@ for(i=0;i<SWMAX;++i)
   pass1=NULL;
   pass2=NULL;
   { char *type;
-    int len;
+    size_t len;
   fprintf(chargen,"#ifndef Character\n#define Character char\n#endif\n");
   fprintf(chargen,"#ifndef Integer4\n#define Integer4 ");
   if(sizeof(int)==4){
@@ -420,121 +448,28 @@ for(i=0;i<SWMAX;++i)
     fflush(align);
     fclose(align);
     if(Yn=='Y' || Yn=='y'){ int i;
-     int type_int=1;
-     unsigned type_uint=2;
-     short type_s=3;
-     unsigned short type_us=4;
-     long type_long=5;
-     unsigned long type_ulong=6;
      fprintf(stderr,"Testing allignment of Integer4\n");
      fflush(stderr);
      for(i=0;i<32;++i){
-      switch(typenum1){
-       case 1:
-        *(int*)&Array1[i]=type_int;
-        *(int*)&Array2[i]=type_int;
-        *(int*)&Array3[i]=type_int;
-        break;
-       case 2:
-        *(unsigned*)&Array1[i]=type_uint;
-        *(unsigned*)&Array2[i]=type_uint;
-        *(unsigned*)&Array3[i]=type_uint;
-        break;
-       case 3:
-        *(long*)&Array1[i]=type_long;
-        *(long*)&Array2[i]=type_long;
-        *(long*)&Array3[i]=type_long;
-        break;
-       case 4:
-        *(unsigned long*)&Array1[i]=type_ulong;
-        *(unsigned long*)&Array2[i]=type_ulong;
-        *(unsigned long*)&Array3[i]=type_ulong;
-        break;
-       case 5:
-        *(short*)&Array1[i]=type_s;
-        *(short*)&Array2[i]=type_s;
-        *(short*)&Array3[i]=type_s;
-       break;
-       case 6:
-        *(unsigned short*)&Array1[i]=type_us;
-        *(unsigned short*)&Array2[i]=type_us;
-        *(unsigned short*)&Array3[i]=type_us;
-        break;
-      }
+      TestAlignment(&Array1[i],typenum1);
+      TestAlignment(&Array2[i],typenum1);
+      TestAlignment(&Array3[i],typenum1);
      }
      fprintf(stderr,"Integer4 Ok!\n");
      fprintf(stderr,"Testing allignment of Integer2\n");
      fflush(stderr);
      for(i=0;i<32;++i){
-      switch(typenum2){
-       case 1:
-        *(int*)&Array1[i]=type_int;
-        *(int*)&Array2[i]=type_int;
-        *(int*)&Array3[i]=type_int;
-        break;
-       case 2:
-        *(unsigned*)&Array1[i]=type_uint;
-        *(unsigned*)&Array2[i]=type_uint;
-        *(unsigned*)&Array3[i]=type_uint;
-        break;
-       case 3:
-        *(long*)&Array1[i]=type_long;
-        *(long*)&Array2[i]=type_long;
-        *(long*)&Array3[i]=type_long;
-        break;
-       case 4:
-        *(unsigned long*)&Array1[i]=type_ulong;
-        *(unsigned long*)&Array2[i]=type_ulong;
-        *(unsigned long*)&Array3[i]=type_ulong;
-        break;
-       case 5:
-        *(short*)&Array1[i]=type_s;
-        *(short*)&Array2[i]=type_s;
-        *(short*)&Array3[i]=type_s;
-       break;
-       case 6:
-        *(unsigned short*)&Array1[i]=type_us;
-        *(unsigned short*)&Array2[i]=type_us;
-        *(unsigned short*)&Array3[i]=type_us;
-        break;
-      }
+      TestAlignment(&Array1[i],typenum2);
+      TestAlignment(&Array2[i],typenum2);
+      TestAlignment(&Array3[i],typenum2);
      }
      fprintf(stderr,"Integer2 Ok!\n");
      fprintf(stderr,"Testing allignment of Integer\n");
      fflush(stderr);
      for(i=0;i<32;++i){
-      switch(typenum3){
-       case 1:
-        *(int*)&Array1[i]=type_int;
-        *(int*)&Array2[i]=type_int;
-        *(int*)&Array3[i]=type_int;
-        break;
-       case 2:
-        *(unsigned*)&Array1[i]=type_uint;
-        *(unsigned*)&Array2[i]=type_uint;
-        *(unsigned*)&Array3[i]=type_uint;
-        break;
-       case 3:
-        *(long*)&Array1[i]=type_long;
-        *(long*)&Array2[i]=type_long;
-        *(long*)&Array3[i]=type_long;
-        break;
-       case 4:
-        *(unsigned long*)&Array1[i]=type_ulong;
-        *(unsigned long*)&Array2[i]=type_ulong;
-        *(unsigned long*)&Array3[i]=type_ulong;
-        break;
-       case 5:
-        *(short*)&Array1[i]=type_s;
-        *(short*)&Array2[i]=type_s;
-        *(short*)&Array3[i]=type_s;
-       break;
-       case 6:
-        *(unsigned short*)&Array1[i]=type_us;
-        *(unsigned short*)&Array2[i]=type_us;
-        *(unsigned short*)&Array3[i]=type_us;
-        break;
-      }
+      TestAlignment(&Array1[i],typenum3);
+      TestAlignment(&Array2[i],typenum3);
+      TestAlignment(&Array3[i],typenum3);
      }
      fprintf(stderr,"Integer Ok!\n");
     align=fopen(ALIGN_FILE,"w");
