@@ -1,0 +1,10 @@
+-- comment at the beginning
+PROGRAM COMMENTS;
+X=1; -- comment after code
+/* multi-line comment
+   -- comment nested in a block comment
+   /* nested comment */
+*/
+S='single quote: ''';
+T="double quote with ' apostrophe";
+/* intentionally unclosed trailing comment

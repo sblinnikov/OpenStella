@@ -1,0 +1,53 @@
+#!/bin/sh
+
+while [ "$#" -gt 0 ]; do
+    case "$1" in
+        --)
+            shift
+            break
+            ;;
+        --leak-check=*|--show-leak-kinds=*|--track-origins=*|--error-exitcode=*|--tool=*|--log-file=*|--suppressions=*|--xml-file=*)
+            shift
+            ;;
+        --leak-check|--show-leak-kinds|--track-origins|--error-exitcode|--tool|--log-file|--suppressions|--xml-file)
+            if [ "$#" -lt 2 ]; then
+                echo "valgrind-mock: missing value for $1" >&2
+                exit 2
+            fi
+            shift 2
+            ;;
+        --*)
+            shift
+            ;;
+        *)
+            break
+            ;;
+    esac
+done
+
+if [ "$#" -eq 0 ]; then
+    echo "Usage: valgrind-mock [valgrind-options] command [arguments...]" >&2
+    exit 2
+fi
+
+printf '==%s== Memcheck, a memory error detector\n' "$$" >&2
+"$@"
+command_status=$?
+
+# This override lets tests exercise Valgrind-output parsing; normal runs report zero.
+summary=${VALGRIND_MOCK_ERROR_SUMMARY:-0}
+case "$summary" in
+    0)
+        printf '==%s== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)\n' "$$" >&2
+        ;;
+    *[!0-9]*|'')
+        echo "valgrind-mock: VALGRIND_MOCK_ERROR_SUMMARY must be a non-negative integer" >&2
+        exit 2
+        ;;
+    *)
+        printf '==%s== ERROR SUMMARY: %s errors from %s contexts (suppressed: 0 from 0)\n' \
+            "$$" "$summary" "$summary" >&2
+        ;;
+esac
+
+exit "$command_status"

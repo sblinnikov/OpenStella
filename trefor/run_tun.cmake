@@ -1,0 +1,5 @@
+execute_process(
+    COMMAND "${TUN_EXECUTABLE}"
+    WORKING_DIRECTORY "${TUN_WORKING_DIRECTORY}"
+    RESULT_VARIABLE _tun_result
+)

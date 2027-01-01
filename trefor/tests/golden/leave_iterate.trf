@@ -1,0 +1,16 @@
+PROGRAM LOOPCONTROL;
+_Do I=1,10;
+  _If I.EQ.5 _Then _Leave I _Fi;
+  _If I.EQ.2 _Then _Iterate I _Fi;
+_Od;
+_Do J=1,10;
+  _Do K=1,10;
+    _Leave All;
+  _Od;
+_Od;
+_Do L=1,10;
+  _Do M=1,10;
+    _Iterate All;
+  _Od;
+_Od;
+END;

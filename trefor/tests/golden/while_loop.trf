@@ -1,0 +1,5 @@
+PROGRAM WHILELOOP;
+_While I.LT.N _Do
+  I=I+1;
+_Od;
+END;

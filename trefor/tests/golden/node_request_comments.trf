@@ -1,0 +1,9 @@
+PROGRAM REQUESTS;
+/* Multi-line comment
+   containing -- text and <* ignored request *>
+*/
+-- standalone line comment
+<*Part: section description *>;
+END;
+%_Part:
+X=1;

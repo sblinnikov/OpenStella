@@ -1,0 +1,6 @@
+_Proc @INCREMENT;
+  X=X+1;
+_Return;
+PROGRAM PROCEDURES;
+_Call @INCREMENT;
+END;

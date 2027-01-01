@@ -1,0 +1,10 @@
+_Fortran
+PROGRAM RECURSIVE;
+_Proc @SELF;
+  _If N .GT. 0 _Then
+    N=N-1;
+    _Call @SELF;
+  _Fi;
+  _Return;
+_Call @SELF;
+END

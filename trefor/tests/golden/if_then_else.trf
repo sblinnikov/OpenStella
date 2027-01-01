@@ -1,0 +1,7 @@
+PROGRAM CONDITIONAL;
+_If A.GT.B _Then
+  X=1;
+_Else
+  X=2;
+_Fi;
+END;

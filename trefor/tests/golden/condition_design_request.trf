@@ -1,0 +1,9 @@
+PROGRAM CONDITIONREQUEST;
+_While <*2: I<N *> _Do
+  <*3: increment I *>;
+_Od;
+END;
+%2:
+I.LT.N
+%3:
+I=I+1;

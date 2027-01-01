@@ -1,0 +1,13 @@
+_Fortran
+_Define
+@ONE 1
+@TWO 2
+;
+_Deflist @A,@B,@C;
+_Label @DONE;
+PROGRAM BASIC;
+%_Body:
+I=@ONE+@TWO;
+_Trace 'WRITE(6,*)'
+_Outcom This is an output comment
+END

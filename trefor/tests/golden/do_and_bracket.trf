@@ -1,0 +1,8 @@
+PROGRAM DOLOOPS;
+_Do I=1,N [ X(I)=X(I)+1; ]
+_Do J=1,M;
+  _Do K=J,M;
+    X(J,K)=0;
+  _Od;
+_Od;
+END;

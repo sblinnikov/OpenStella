@@ -1,0 +1,6 @@
+_Fortran
+C fixed-form input comment
+      PROGRAM PASS
+      INTEGER I
+      I=1
+      END

@@ -1,0 +1,6 @@
+      PROGRAMLOGIC
+      B=B+1
+      IF(.NOT.(.NOT.A.AND.B.OR.C))GOTO09999
+      X=1
+09999 CONTINUE
+      END

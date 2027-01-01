@@ -1,0 +1,4 @@
+_Fortran
+PROGRAM NO_NEWLINE;
+X=1;
+END

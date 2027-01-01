@@ -1,0 +1,5 @@
+_Fortran
+PROGRAM SPECIAL;
+-- control bytes: 	 and high bytes: €ÿ
+X='non-ascii: Ã©';
+END
